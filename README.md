@@ -1,2 +1,142 @@
-# devnors-data-python
-Devnors Data - Python SDK: 接口,数据API,裁判文书,Legal Case,法律法规,法条,Law Article,企业工商,Company Registry,企业年报,Annual Report,税号开票,Tax Invoice,失信核查,Dishonest Judgment Debtor,被执行人,Enforcement Debtor,关键词指数,Keyword Index,微信指数,WeChat Index,热搜榜,Hot Rank,微博热搜,抖音热搜,快递查询,Express Tracking,快递公司编号,统一查询,/v1/data/query,API Key,MCP,AI Agent
+# Devnors Data Python SDK
+
+[简体中文](README.zh-CN.md) | English
+
+Use Devnors Data from Python with one API Key.
+
+Call legal cases, laws, enterprise data, content indexes, express tracking, and
+more through a single `POST /v1/data/query` gateway. Every hit is designed for
+AI agents, with official-source traceability where applicable.
+
+## Install
+
+```bash
+pip install devnors-data
+```
+
+## Quick Start
+
+Create an API Key in the
+[developer console](https://data.devnors.com/console), then:
+
+```python
+from devnors_data import DevnorsData
+
+client = DevnorsData(api_key="devnors_sk_live_xxx")  # or set DEVNORS_API_KEY
+
+# Legal judgment documents
+res = client.legal_cases("民间借贷 利息", top_k=10)
+for hit in res["hits"]:
+    print(hit.get("case_no"), hit.get("title"))
+
+# Law articles
+laws = client.legal_laws("合同解除 违约金")
+
+# Unified entry for any domain / type
+res = client.query(domain="legal", type="case", query="劳动争议", top_k=5)
+print(res["units"], "tokens used")
+```
+
+Async:
+
+```python
+import asyncio
+from devnors_data import AsyncDevnorsData
+
+async def main():
+    client = AsyncDevnorsData(api_key="devnors_sk_live_xxx")
+    res = await client.legal_cases("交通事故 责任认定")
+    print(res["total_hits"])
+
+asyncio.run(main())
+```
+
+## Token
+
+Use your Devnors Data API Key in one of these ways:
+
+```text
+DevnorsData(api_key="devnors_sk_live_xxx")
+```
+
+or:
+
+```text
+DEVNORS_API_KEY=devnors_sk_live_xxx
+```
+
+Optional private / self-hosted base URL:
+
+```text
+DEVNORS_DATA_BASE_URL=https://data.devnors.com
+```
+
+## Things You Can Do
+
+```text
+Search Chinese legal judgment documents for private lending disputes.
+```
+
+```text
+Look up current PRC law articles about contract termination and liquidated damages.
+```
+
+```text
+Query company registration details with a credit code or company name.
+```
+
+```text
+Check whether a company is on the dishonest judgment debtor list.
+```
+
+```text
+Get Weibo or Douyin hot-rank items for today.
+```
+
+```text
+Track a parcel with company code and tracking number.
+```
+
+```text
+Paginate legal case hits until I have 100 results.
+```
+
+## Retry and Pagination
+
+- **Automatic retry** for `429` / `5xx` / connection errors (bounded exponential
+  backoff). Non-retryable errors such as `400` / `401` / `402` / `501` are never
+  retried. Disable with `DevnorsData(..., max_retries=0)`.
+- **Pagination helper**: `paginate(...)` walks pages using `total_hits`.
+
+```python
+for hit in client.paginate("legal", "case", "借贷纠纷", page_size=20, max_items=100):
+    print(hit.get("case_no"))
+```
+
+## Billing and Errors
+
+- Successful calls return `units` (tokens charged) and `request_id`.
+- Insufficient balance raises `DevnorsDataError(code="insufficient_balance", status=402)`.
+- Rate limit raises `code="rate_limited"` (`429`).
+- Each `DevnorsDataError` includes `code` / `retryable` / `next_action` / `request_id`.
+
+## Data Domains
+
+| domain | type | status |
+|---|---|---|
+| legal | case / law_article / law_catalog | live |
+| content | keyword_index / keyword_expand / wechat_index / hot_rank | live |
+| enterprise | company_detail / annual_report / tax_invoice / shixin_check / zhixing_check | live |
+| cloud | express / express_com | live |
+
+Docs: [https://data.devnors.com/docs](https://data.devnors.com/docs)
+
+## Related
+
+- MCP server for Claude / Cursor / WorkBuddy:
+  [devnors-data-mcp](https://github.com/DevnorsAI/devnors-data-mcp)
+- Product site: [https://data.devnors.com](https://data.devnors.com)
+
+## License
+
+MIT
