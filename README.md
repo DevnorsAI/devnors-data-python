@@ -4,9 +4,10 @@
 
 Use Devnors Data from Python with one API Key.
 
-Call legal cases, laws, enterprise data, content indexes, express tracking, and
-more through a single `POST /v1/data/query` gateway. Every hit is designed for
-AI agents, with official-source traceability where applicable.
+Call legal cases, laws, enterprise data, content indexes, academic research
+(papers / patents / journals / scholars), express tracking, and more through a
+single `POST /v1/data/query` gateway. Every hit is designed for AI agents, with
+official-source traceability where applicable.
 
 ## Install
 
@@ -98,6 +99,10 @@ Track a parcel with company code and tracking number.
 ```
 
 ```text
+Search academic papers, patents, journals, or scholars, then fetch a detail by ID.
+```
+
+```text
 Paginate legal case hits until I have 100 results.
 ```
 
@@ -128,6 +133,7 @@ for hit in client.paginate("legal", "case", "借贷纠纷", page_size=20, max_it
 | content | keyword_index / keyword_expand / wechat_index / hot_rank | live |
 | enterprise | company_detail / annual_report / tax_invoice / shixin_check / zhixing_check | live |
 | cloud | express / express_com | live |
+| research | paper_search / patent_search / journal_search / paper_detail / patent_detail / journal_detail / scholar_search / scholar_detail | live |
 
 Docs: [https://data.devnors.com/docs](https://data.devnors.com/docs)
 

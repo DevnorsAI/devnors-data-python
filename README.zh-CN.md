@@ -5,8 +5,8 @@
 用一个 API Key，在 Python 里调用 Devnors Data。
 
 通过统一网关 `POST /v1/data/query`，可检索裁判文书、法律法规、企业工商 / 年报 /
-税号开票 / 失信与被执行人核查、关键词与热搜、快递物流等数据。面向 AI Agent，
-命中结果在适用场景下可回溯官方出处。
+税号开票 / 失信与被执行人核查、关键词与热搜、学术研究（论文 / 专利 / 期刊 /
+学者）、快递物流等数据。面向 AI Agent，命中结果在适用场景下可回溯官方出处。
 
 ## 安装
 
@@ -97,6 +97,10 @@ DEVNORS_DATA_BASE_URL=https://data.devnors.com
 ```
 
 ```text
+搜论文 / 专利 / 期刊 / 学者，再按 ID 查详情。
+```
+
+```text
 把案例结果翻页，直到凑够 100 条。
 ```
 
@@ -126,6 +130,7 @@ for hit in client.paginate("legal", "case", "借贷纠纷", page_size=20, max_it
 | content | keyword_index / keyword_expand / wechat_index / hot_rank | 已上线 |
 | enterprise | company_detail / annual_report / tax_invoice / shixin_check / zhixing_check | 已上线 |
 | cloud | express / express_com | 已上线 |
+| research | paper_search / patent_search / journal_search / paper_detail / patent_detail / journal_detail / scholar_search / scholar_detail | 已上线 |
 
 文档：[https://data.devnors.com/docs](https://data.devnors.com/docs)
 
