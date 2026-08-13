@@ -127,8 +127,8 @@ for hit in client.paginate("legal", "case", "借贷纠纷", page_size=20, max_it
 | domain | type | 状态 |
 |---|---|---|
 | legal | case / law_article / law_catalog | 已上线 |
-| content | keyword_index / suggest_list / keyword_word / wechat_index_v2 / hot_rank（wechat_index 已废弃） | 已上线 |
-| enterprise | company_detail_v2 / annual_report_list / annual_report_detail / account_open / company_tag / same_legal_company / key_person / shareholder / branch_org / industrial_commercial_change / taxpayer_basic / tax_credit_level / tax_illegal / tax_illegal_major / tax_illegal_major_detail / operation_except / admin_punishment / judgment_list / court_notice_list / court_trial_list / cases_info_list / termination_case_list / serious_illegal / exec_person / breach_of_trust / listed_company / listed_company_neeq / company_detail(废弃) / annual_report(废弃) / tax_invoice(废弃) / shixin_check(废弃) / zhixing_check(废弃) | 已上线 |
+| content | keyword_index / suggest_list / keyword_word / wechat_index_v2 / hot_rank | 已上线 |
+| enterprise | company_detail_v2 / annual_report_list / annual_report_detail / account_open / company_tag / same_legal_company / key_person / shareholder / branch_org / industrial_commercial_change / taxpayer_basic / tax_credit_level / tax_illegal / tax_illegal_major / tax_illegal_major_detail / operation_except / admin_punishment / judgment_list / court_notice_list / court_trial_list / cases_info_list / termination_case_list / serious_illegal / exec_person / breach_of_trust / listed_company / listed_company_neeq | 已上线 |
 | cloud | express / express_com / web_search / invoice_ocr | 已上线 |
 | research | paper_search / patent_search / journal_search / paper_detail / patent_detail / journal_detail / scholar_search / scholar_detail | 已上线 |
 

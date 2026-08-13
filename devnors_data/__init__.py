@@ -17,4 +17,4 @@ from __future__ import annotations
 from .client import AsyncDevnorsData, DevnorsData, DevnorsDataError
 
 __all__ = ["DevnorsData", "AsyncDevnorsData", "DevnorsDataError"]
-__version__ = "0.1.2"
+__version__ = "0.1.3"
