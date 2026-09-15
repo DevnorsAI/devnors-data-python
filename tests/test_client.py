@@ -48,14 +48,29 @@ def test_convenience_methods_delegate(mock_http):
     seen = {}
 
     def handler(req: httpx.Request) -> httpx.Response:
-        seen.setdefault("types", []).append(json.loads(req.content)["type"])
+        body = json.loads(req.content)
+        seen.setdefault("types", []).append((body["domain"], body["type"]))
         return _json_resp(200, {"hits": [], "total_hits": 0})
 
     mock_http(handler)
     c = DevnorsData(api_key=_KEY)
     c.legal_cases("x")
     c.legal_laws("y")
-    assert seen["types"] == ["case", "law_article"]
+    c.content_keyword_index("词")
+    c.content_suggest_list("词", filters={"platform": "baidu"})
+    c.content_keyword_word("词", top_k=20)
+    c.content_bidword("example.com", top_k=20)
+    c.content_wechat_index_v2("php")
+    assert seen["types"] == [
+        ("legal", "case"),
+        ("legal", "law_article"),
+        ("content", "keyword_index"),
+        ("content", "suggest_list"),
+        ("content", "keyword_word"),
+        ("content", "bidword"),
+        ("content", "wechat_index_v2"),
+    ]
+    assert not hasattr(c, "content_hot_rank")
 
 
 # ── 错误映射 ─────────────────────────────────────────────────────────────

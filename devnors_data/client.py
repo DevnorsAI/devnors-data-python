@@ -171,6 +171,41 @@ class DevnorsData:
                    top_k: int = 5) -> dict[str, Any]:
         return self.query("legal", "law_article", query, filters=filters, top_k=top_k)
 
+    def content_keyword_index(
+        self, query: str, *, filters: Optional[dict] = None, top_k: int = 5,
+    ) -> dict[str, Any]:
+        return self.query(
+            "content", "keyword_index", query, filters=filters, top_k=top_k,
+        )
+
+    def content_suggest_list(
+        self, query: str, *, filters: Optional[dict] = None, top_k: int = 5,
+    ) -> dict[str, Any]:
+        return self.query(
+            "content", "suggest_list", query, filters=filters, top_k=top_k,
+        )
+
+    def content_keyword_word(
+        self, query: str, *, filters: Optional[dict] = None, top_k: int = 100,
+    ) -> dict[str, Any]:
+        return self.query(
+            "content", "keyword_word", query, filters=filters, top_k=top_k,
+        )
+
+    def content_bidword(
+        self, query: str, *, filters: Optional[dict] = None, top_k: int = 100,
+    ) -> dict[str, Any]:
+        return self.query(
+            "content", "bidword", query, filters=filters, top_k=top_k,
+        )
+
+    def content_wechat_index_v2(
+        self, query: str, *, filters: Optional[dict] = None, top_k: int = 5,
+    ) -> dict[str, Any]:
+        return self.query(
+            "content", "wechat_index_v2", query, filters=filters, top_k=top_k,
+        )
+
     def paginate(self, domain: str, type: str, query: str = "", *,
                  filters: Optional[dict] = None, page_size: int = 20,
                  max_items: Optional[int] = None) -> Iterator[dict[str, Any]]:
@@ -249,6 +284,41 @@ class AsyncDevnorsData:
     async def legal_laws(self, query: str, *, filters: Optional[dict] = None,
                          top_k: int = 5) -> dict[str, Any]:
         return await self.query("legal", "law_article", query, filters=filters, top_k=top_k)
+
+    async def content_keyword_index(
+        self, query: str, *, filters: Optional[dict] = None, top_k: int = 5,
+    ) -> dict[str, Any]:
+        return await self.query(
+            "content", "keyword_index", query, filters=filters, top_k=top_k,
+        )
+
+    async def content_suggest_list(
+        self, query: str, *, filters: Optional[dict] = None, top_k: int = 5,
+    ) -> dict[str, Any]:
+        return await self.query(
+            "content", "suggest_list", query, filters=filters, top_k=top_k,
+        )
+
+    async def content_keyword_word(
+        self, query: str, *, filters: Optional[dict] = None, top_k: int = 100,
+    ) -> dict[str, Any]:
+        return await self.query(
+            "content", "keyword_word", query, filters=filters, top_k=top_k,
+        )
+
+    async def content_bidword(
+        self, query: str, *, filters: Optional[dict] = None, top_k: int = 100,
+    ) -> dict[str, Any]:
+        return await self.query(
+            "content", "bidword", query, filters=filters, top_k=top_k,
+        )
+
+    async def content_wechat_index_v2(
+        self, query: str, *, filters: Optional[dict] = None, top_k: int = 5,
+    ) -> dict[str, Any]:
+        return await self.query(
+            "content", "wechat_index_v2", query, filters=filters, top_k=top_k,
+        )
 
     async def paginate(self, domain: str, type: str, query: str = "", *,
                        filters: Optional[dict] = None, page_size: int = 20,
