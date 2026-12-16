@@ -128,9 +128,12 @@ for hit in client.paginate("legal", "case", "借贷纠纷", page_size=20, max_it
 |---|---|---|
 | legal | case / law_article / law_catalog | 已上线 |
 | content | keyword_index / suggest_list / keyword_word / bidword / wechat_index_v2 | 已上线 |
-| enterprise | company_detail_v2 / annual_report_list / annual_report_detail / account_open / company_tag / same_legal_company / key_person / shareholder / branch_org / industrial_commercial_change / taxpayer_basic / tax_credit_level / tax_illegal / tax_illegal_major / tax_illegal_major_detail / operation_except / admin_punishment / judgment_list / court_notice_list / court_trial_list / cases_info_list / termination_case_list / serious_illegal / exec_person / breach_of_trust / listed_company / listed_company_neeq | 已上线 |
-| cloud | express / express_com / web_search / invoice_ocr | 已上线 |
+| enterprise | search / contact / staff / holder / invest / changeinfo / kt_announcement / court_announcement / court_register / punishment / illegal / abnormalinfo / copy_reg / copy_reg_works / company_info / stock_announcement / equity_change / bonus_info / baseinfo_normal | 已上线 |
+| cloud | express / express_com / web_search / text_vector / invoice_ocr | 已上线 |
 | research | paper_search / patent_search / journal_search / paper_detail / patent_detail / journal_detail / scholar_search / scholar_detail | 已上线 |
+| trade | hs_code_search / hs_code_detail / hs_classify / hs_code_map / hs_code_updates | 已上线 |
+| tender | search / query_advanced / detail / timeline | 已上线 |
+| education | school_query / school_search / school_list / school_detail / score_query / segment_query / admit_query / rank_query / volunteer_list / discipline_query / school_batch / score_list / segment_list / admit_list / discipline_list / volunteer_query / rank_list / career_list / city_list / school_types / score_provinces / segment_provinces | 已上线 |
 
 文档：[https://data.devnors.com/docs](https://data.devnors.com/docs)
 
