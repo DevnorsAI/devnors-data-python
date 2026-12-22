@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "devnors-data"
 dynamic = ["version"]
-description = "Python SDK for Devnors Data: one API key for Chinese legal, enterprise, research, customs and more, built for AI agents"
+description = "Python SDK：一个 API Key 查询裁判文书、法律法规、企业工商信息与风险、海关编码（HS 编码）、论文专利、招投标、高考数据 | Python SDK for Chinese legal, company, customs, patent, tender & gaokao data APIs for AI agents"
 readme = "README.md"
 requires-python = ">=3.9"
 # SPDX expression (PEP 639). It replaces the "License ::" classifier, which
@@ -14,30 +14,36 @@ license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Devnors" }]
 keywords = [
-  "devnors",
-  "data-api",
-  "sdk",
-  "ai-agent",
-  "llm-tools",
-  "mcp",
-  "rag",
   "china",
-  "legal-data",
-  "law",
+  "chinese",
+  "data-api",
+  "api-client",
+  "sdk",
+  "ai-agents",
+  "llm",
+  "rag",
+  "tool-calling",
+  "mcp",
+  "legal",
+  "case-law",
   "court-judgments",
-  "enterprise-data",
-  "company-registry",
+  "laws-and-regulations",
+  "company-data",
+  "business-registry",
+  "due-diligence",
+  "compliance",
   "patents",
-  "papers",
+  "academic-papers",
   "hs-code",
   "customs",
   "tender",
+  "procurement",
   "gaokao",
-  "keyword-index",
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
+  "Intended Audience :: Legal Industry",
   "Operating System :: OS Independent",
   "Framework :: AsyncIO",
   "Natural Language :: Chinese (Simplified)",

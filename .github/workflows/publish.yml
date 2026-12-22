@@ -35,12 +35,16 @@ jobs:
             echo "Tag ${GITHUB_REF_NAME} does not match devnors_data.__version__ ${version}" >&2
             exit 1
           fi
+      - name: Point README links at GitHub for PyPI
+        # README.md is also the PyPI page, and PyPI cannot resolve relative paths. Pin the
+        # links to the release tag so each PyPI release keeps the images it shipped with.
+        run: python scripts/pypi_readme.py --repo DevnorsAI/devnors-data-python --ref "${GITHUB_REF_NAME}"
       - name: Build sdist and wheel
         run: |
           python -m pip install --upgrade build twine
           python -m build
           python -m twine check --strict dist/*
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
@@ -55,7 +59,7 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist/
