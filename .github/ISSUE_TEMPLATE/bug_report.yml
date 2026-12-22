@@ -1,0 +1,46 @@
+name: Bug report / 问题反馈
+description: The SDK does not behave as documented / SDK 的行为与文档不符
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste your API key (`devnors_sk_...`). For account or billing questions, signed-in users can open a feedback ticket in the [console](https://data.devnors.com/console). Report security issues privately, see [SECURITY.md](https://github.com/DevnorsAI/devnors-data-python/blob/main/.github/SECURITY.md).
+        请勿粘贴 API Key（`devnors_sk_...`）。账户或计费问题，已登录用户可在[控制台](https://data.devnors.com/console)提交反馈工单。安全问题请私下报告，见 [SECURITY.md](https://github.com/DevnorsAI/devnors-data-python/blob/main/.github/SECURITY.md)。
+  - type: input
+    id: sdk-version
+    attributes:
+      label: SDK version / SDK 版本
+      description: '`python -c "import devnors_data; print(devnors_data.__version__)"`'
+      placeholder: 0.1.4
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python version and OS / Python 版本与操作系统
+      placeholder: Python 3.12, macOS 15
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Minimal code to reproduce / 最小复现代码
+      description: Include the `domain`, `type`, `query` and `filters` you sent. / 请包含所传的 domain、type、query 和 filters。
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened / 实际结果
+      description: The full traceback, or the error's `code`, `status` and `request_id`. / 完整报错，或错误的 code、status 和 request_id。
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected / 期望结果
+    validations:
+      required: false

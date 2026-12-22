@@ -1,0 +1,29 @@
+name: Feature request / 功能建议
+description: Suggest an SDK improvement or a new data capability / 建议 SDK 改进或新的数据能力
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / 涉及范围
+      options:
+        - Python SDK API / SDK 接口
+        - New data capability or field / 新数据能力或字段
+        - Docs and examples / 文档与示例
+        - Other / 其他
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What are you trying to do? / 你想解决什么问题？
+      description: Describe the use case, for example the agent or app you are building. / 描述使用场景，例如你在构建的 Agent 或应用。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution / 建议方案
+      description: An API sketch, the data you need, or an example request. / API 草图、需要的数据或示例请求。
+    validations:
+      required: false

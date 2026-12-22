@@ -1,32 +1,68 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "devnors-data"
 dynamic = ["version"]
-description = "Devnors Data - Python SDK: 接口,数据API,裁判文书,Legal Case,法律法规,法条,Law Article,企业工商,Company Registry,企业年报,Annual Report,税号开票,Tax Invoice,失信核查,Dishonest Judgment Debtor,被执行人,Enforcement Debtor,关键词指数,Keyword Index,微信指数,WeChat Index,下拉联想,Suggest,竞价词,Bidword,快递查询,Express Tracking,快递公司编号,统一查询,/v1/data/query,API Key,MCP,AI Agent"
+description = "Python SDK for Devnors Data: one API key for Chinese legal, enterprise, research, customs and more, built for AI agents"
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "MIT" }
+# SPDX expression (PEP 639). It replaces the "License ::" classifier, which
+# setuptools>=77 rejects when a license expression is set.
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Devnors" }]
 keywords = [
   "devnors",
-  "data",
-  "api",
-  "legal",
-  "enterprise",
-  "agent",
-  "llm",
+  "data-api",
   "sdk",
+  "ai-agent",
+  "llm-tools",
+  "mcp",
+  "rag",
+  "china",
+  "legal-data",
+  "law",
+  "court-judgments",
+  "enterprise-data",
+  "company-registry",
+  "patents",
+  "papers",
+  "hs-code",
+  "customs",
+  "tender",
+  "gaokao",
+  "keyword-index",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Framework :: AsyncIO",
+  "Natural Language :: Chinese (Simplified)",
+  "Natural Language :: English",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Internet :: WWW/HTTP",
 ]
 dependencies = ["httpx>=0.24"]
 
 [project.urls]
 Homepage = "https://data.devnors.com"
-Documentation = "https://data.devnors.com/docs"
+Documentation = "https://data.devnors.com/docs/usage"
 Repository = "https://github.com/DevnorsAI/devnors-data-python"
 Issues = "https://github.com/DevnorsAI/devnors-data-python/issues"
+Changelog = "https://github.com/DevnorsAI/devnors-data-python/blob/main/CHANGELOG.md"
+"MCP Server" = "https://github.com/DevnorsAI/devnors-data-mcp"
+Pricing = "https://data.devnors.com/pricing"
 
 [tool.setuptools.dynamic]
 version = { attr = "devnors_data.__version__" }
