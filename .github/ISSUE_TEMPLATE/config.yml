@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Docs / 文档
+    url: https://data.devnors.com/docs/usage
+    about: API reference, capabilities, filters and error codes. / 接口文档、能力列表、筛选参数与错误码。
+  - name: Account and billing (signed-in users) / 账户与计费（已登录用户）
+    url: https://data.devnors.com/console
+    about: Console → 反馈意见 (feedback tickets). / 控制台「反馈意见」提交工单。
+  - name: Security vulnerability / 安全漏洞
+    url: https://github.com/DevnorsAI/devnors-data-python/security/advisories/new
+    about: Report it privately, not in a public issue. / 请私下报告，不要公开提 Issue。
+  - name: MCP server issues / MCP Server 问题
+    url: https://github.com/DevnorsAI/devnors-data-mcp/issues
+    about: Problems with Claude Desktop, Cursor or other MCP clients. / Claude Desktop、Cursor 等 MCP 客户端接入问题。

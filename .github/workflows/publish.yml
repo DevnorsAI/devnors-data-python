@@ -1,0 +1,65 @@
+name: Publish to PyPI
+
+# Runs when a version tag such as v0.1.5 is pushed. Uploads use PyPI trusted publishing
+# (OIDC), so no API token is stored in the repository.
+#
+# One-time setup by a maintainer:
+#   1. On PyPI, project devnors-data → Settings → Publishing → add a GitHub trusted publisher:
+#      owner DevnorsAI, repository devnors-data-python, workflow publish.yml, environment pypi.
+#   2. On GitHub, Settings → Environments → create the environment "pypi"
+#      (optionally require a reviewer before it runs).
+#
+# Release steps: bump __version__ in devnors_data/__init__.py, move the CHANGELOG
+# [Unreleased] notes under the new version, merge, then push the tag vX.Y.Z.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build distributions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Check that the tag matches the package version
+        run: |
+          version=$(python -c "import re, pathlib; print(re.search(r'__version__ = \"([^\"]+)\"', pathlib.Path('devnors_data/__init__.py').read_text()).group(1))")
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match devnors_data.__version__ ${version}" >&2
+            exit 1
+          fi
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install --upgrade build twine
+          python -m build
+          python -m twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    name: Upload to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/devnors-data/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          # Tagging a version that is already on PyPI (such as v0.1.4) then does nothing.
+          skip-existing: true
