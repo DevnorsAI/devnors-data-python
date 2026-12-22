@@ -1,6 +1,6 @@
 """Batch lookups with AsyncDevnorsData: many companies at once, with bounded concurrency.
 
-    export DEVNORS_API_KEY=devnors_sk_...
+    export DEVNORS_API_KEY=devnors_sk_live_xxx
     python examples/async_batch.py 北京百度网讯科技有限公司 中航重机股份有限公司
 
 Capability: enterprise/baseinfo_normal. One billed call per company.

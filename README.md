@@ -1,112 +1,85 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DevnorsAI/devnors-data-python/main/docs/assets/banner-dark.svg">
-    <img alt="Devnors Data: one API key for Chinese legal, company, content and SEO, research, customs, tender, education and cloud data" src="https://raw.githubusercontent.com/DevnorsAI/devnors-data-python/main/docs/assets/banner-light.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
+    <img alt="裁判文书、法律法规、企业工商与海关编码数据的 Python SDK：三行 Python 检索“合同解除”，结果卡片展示《中华人民共和国民法典》第五百六十三条和官方出处链接" src="docs/assets/hero-light.svg" width="100%">
   </picture>
 </p>
 
+<div align="center">
+
+# Devnors 数据 Python&nbsp;SDK
+
+</div>
+
 <p align="center">
-  The official Python SDK for <a href="https://data.devnors.com">Devnors Data</a>. Query Chinese laws and court judgments, company registry and risk records, keyword traffic, papers and patents, customs tariffs, tenders and gaokao admissions data with one API key and one <code>query()</code> method: 8 domains, 71 data types.
+  <b>一个 API Key，调用所有数据</b><br>
+  为 AI Agent 而建的高质量数据 API
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/devnors-data/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/devnors-data?color=1F53FF"></a>
-  <a href="https://pypi.org/project/devnors-data/"><img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-1F53FF"></a>
-  <a href="https://github.com/DevnorsAI/devnors-data-python/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1F53FF"></a>
-  <a href="https://github.com/DevnorsAI/devnors-data-python/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/DevnorsAI/devnors-data-python/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://data.devnors.com/console"><b>获取&nbsp;API&nbsp;Key</b></a>&nbsp;·&nbsp;
+  <a href="https://data.devnors.com/docs/usage"><b>文档</b></a>&nbsp;·&nbsp;
+  <a href="https://data.devnors.com/pricing">定价</a>&nbsp;·&nbsp;
+  <a href="https://github.com/DevnorsAI/devnors-data-mcp">MCP&nbsp;Server</a>&nbsp;·&nbsp;
+  <a href="CHANGELOG.md">更新日志</a>&nbsp;·&nbsp;
+  <b>简体中文</b>&nbsp;|&nbsp;<a href="README.en.md">English</a>
 </p>
 
 <p align="center">
-  <a href="https://data.devnors.com/docs/usage">Docs</a> ·
-  <a href="https://data.devnors.com/console">Get an API key</a> ·
-  <a href="https://data.devnors.com/pricing">Pricing</a> ·
-  <a href="https://github.com/DevnorsAI/devnors-data-mcp">MCP Server</a> ·
-  <a href="https://github.com/DevnorsAI/devnors-data-python/blob/main/CHANGELOG.md">Changelog</a> ·
-  <a href="https://github.com/DevnorsAI/devnors-data-python/blob/main/README.zh-CN.md">中文</a>
+  <a href="https://pypi.org/project/devnors-data/"><img alt="PyPI 版本" src="https://img.shields.io/pypi/v/devnors-data?style=flat-square&label=PyPI&labelColor=334155&color=1F53FF"></a>
+  <a href="https://pypi.org/project/devnors-data/"><img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-1F53FF?style=flat-square&labelColor=334155"></a>
+  <a href="https://github.com/DevnorsAI/devnors-data-python/actions/workflows/ci.yml"><img alt="CI 状态" src="https://img.shields.io/github/actions/workflow/status/DevnorsAI/devnors-data-python/ci.yml?branch=main&style=flat-square&label=CI&labelColor=334155"></a>
+  <a href="LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/badge/license-MIT-1F53FF?style=flat-square&labelColor=334155"></a>
 </p>
 
-> **Before you start**
->
-> - **Sign up with a phone number. No invite code needed.** Create an account in the [console](https://data.devnors.com/console). The invite code field on the sign-up form is optional, and new accounts get 1 元 (100 分) of free credits.
-> - **Pay per call, in RMB.** Each response reports its cost in `units` (fen/分, 1/100 CNY). Legal bundles start at 19.9 元 for 30 days, with 300 calls each of the three legal types (about 2.2 分 per call). Prices for every type are on the [pricing page](https://data.devnors.com/pricing).
-> - **The data is in Chinese.** Queries, filter values and results are Chinese text.
+`devnors-data` 是 [Devnors 数据](https://data.devnors.com)的官方 Python SDK：一个 API Key、一个 `query()`，查询裁判文书、法律法规、企业工商信息与风险、HS 编码、论文专利、招投标和高考数据（8 个数据域、71 项能力）。返回结构化 JSON，法条附官方原文链接，可直接接入 AI Agent、RAG 和工具调用。
 
-## Install
+- **一个 Key，71 项能力**：所有能力都走同一个 `query()`；同步、异步客户端都有，只依赖 `httpx`。
+- **法条附官方出处**：法律数据回源全国人大法律法规数据库、国务院、国家规章库、各省人大官网和司法案例库，法条命中带 `source_url`，可回溯原文。
+- **为 Agent 设计**：JSON 能力清单供模型自查参数；出错时返回能否重试和下一步建议。
 
-```bash
-pip install devnors-data
-```
+## 快速开始
 
-Python 3.9+. The only dependency is `httpx`. Sync and async clients are included.
+1. **注册**：用中国大陆（+86）手机号在[控制台](https://data.devnors.com/console)注册并创建 API Key。不需要邀请码，注册即送 1 元调用额度。
+2. **安装**（Python 3.9+）：
 
-## Quickstart
+   ```bash
+   pip install devnors-data
+   # 国内可加 -i https://pypi.tuna.tsinghua.edu.cn/simple
+   ```
 
-Sign up in the [console](https://data.devnors.com/console) with a phone number and create a key, then `export DEVNORS_API_KEY=devnors_sk_live_xxx` (PowerShell: `$env:DEVNORS_API_KEY = "devnors_sk_live_xxx"`).
+3. **查询**：把 Key 设为环境变量 `DEVNORS_API_KEY`：
 
-```python
-from devnors_data import DevnorsData
+   ```bash
+   export DEVNORS_API_KEY=devnors_sk_live_xxx
+   # PowerShell: $env:DEVNORS_API_KEY="devnors_sk_live_xxx"
+   ```
 
-client = DevnorsData()  # reads DEVNORS_API_KEY; or DevnorsData(api_key="devnors_sk_...")
+   然后运行：
 
-res = client.legal_laws("合同解除 违约金", top_k=3)  # "contract termination, liquidated damages"
-for hit in res["hits"]:
-    print(hit.get("law_name"), hit.get("article_no"), hit.get("source_url"))  # link to the official text
-print(res["total_hits"], "matches, charged", res.get("units"), "分")
-```
+   ```python
+   from devnors_data import DevnorsData
 
-Every call returns a `dict`. The main keys:
+   client = DevnorsData(timeout=120)
+   res = client.legal_laws("合同解除", top_k=3)
 
-| Key | Meaning |
-|---|---|
-| `hits` | List of result dicts. Fields differ by type and are listed under `hit_fields` in [capabilities.json](https://data.devnors.com/capabilities.json) |
-| `total_hits` | Total number of matches. `paginate()` uses it to know when to stop |
-| `units` | What this call cost, in **分** (fen, CNY cents; 100 分 = 1 元) |
-| `amount_cny` | The same cost in 元 |
-| `request_id` | Include it when you report a problem |
+   for hit in res["hits"]:
+       print(hit.get("law_name"), hit.get("article_no"))
+       print("  出处:", hit.get("source_url"))
+   print("本次扣费", res.get("units"), "分")
+   ```
 
-`query()` always sends `top_k`. It defaults to 5, so pass a larger value when you want more, up to 100. Some types allow fewer per page, for example 20 for `enterprise` and `education` lists and 10 for `cloud.web_search` and `research.scholar_search`.
+返回值是一个 `dict`：`hits` 是命中列表，`units` 是本次扣费（分），`request_id` 用于反馈问题。`top_k` 默认 5、最大 100。各能力的返回字段列在 [capabilities.json](https://data.devnors.com/capabilities.json) 的 `hit_fields` 里，无需注册即可查看。
 
-You can see what each type returns before you have a key: every entry in [capabilities.json](https://data.devnors.com/capabilities.json) lists its `hit_fields` and an `example_query`.
-<!-- TODO(maintainers): add a collapsed, truncated real response captured from the quickstart call (do not hand-write values) -->
-
-## What you can query
-
-| Domain | `domain` | Types | What you get | Common types |
-|---|---|:-:|---|---|
-| Legal | `legal` | 3 | Current laws and regulations, with `source_url` links to the official text; court judgments | `case`, `law_article`, `law_catalog` |
-| Companies | `enterprise` | 19 | Registration details and contacts, shareholders and investments, key personnel and change history, court hearing notices, announcements and filings, administrative penalties, business-anomaly and serious-violation lists, software and work copyrights, listed-company profiles, announcements, share changes and dividends | `search`, `baseinfo_normal`, `holder`, `punishment` |
-| Content and SEO | `content` | 5 | Keyword traffic index, autocomplete suggestions from 16 sources (incl. mobile), long-tail keywords, a site's paid-search keywords, WeChat Index | `keyword_index`, `suggest_list`, `keyword_word` |
-| Research | `research` | 8 | Search and detail lookups for papers, patents, journals and conferences, and scholars | `paper_search`, `patent_detail`, `scholar_search` |
-| Customs and trade | `trade` | 5 | HS code lookup, product-to-HS classification, full tariff detail (MFN, VAT, rebate, declaration elements), code change log | `hs_classify`, `hs_code_detail` |
-| Tenders | `tender` | 4 | Tender and award notices filtered by region, amount and date; full notice text; project timeline | `search`, `detail`, `timeline` |
-| Education | `education` | 22 | Universities, admission cut-off scores, score-to-rank tables (一分一段), admissions data, discipline evaluations, gaokao reach/match/safety recommendations | `school_search`, `score_query`, `volunteer_list` |
-| Cloud utilities | `cloud` | 5 | Parcel tracking, web search, text embeddings, VAT invoice OCR | `express`, `web_search`, `text_vector` |
+<p align="center">
+  <img alt="法律法规 API 终端演示：安装 devnors-data 后运行 demo.py，检索“合同解除”，逐条打印《中华人民共和国民法典》相关条文的条号和官方出处链接 source_url" src="docs/assets/demo.svg" width="100%">
+</p>
+<p align="center"><i>检索“合同解除”，命中的每条法条都附官方出处 <code>source_url</code>。</i></p>
 
 <details>
-<summary><b>All 71 types</b></summary>
+<summary><b>不用 SDK：用 curl 直接调用</b></summary>
 
-- **legal**: `case` court judgments · `law_article` law and regulation articles · `law_catalog` law and regulation catalog
-- **enterprise**: `search` company search · `baseinfo_normal` registration details · `contact` contact info · `staff` key personnel · `holder` shareholders · `invest` outbound investments · `changeinfo` change history · `kt_announcement` court hearing notices · `court_announcement` court announcements · `court_register` case filings · `punishment` administrative penalties · `illegal` serious violations · `abnormalinfo` business anomalies · `copy_reg` software copyrights · `copy_reg_works` work copyrights · `company_info` listed-company profile · `stock_announcement` listed-company announcements · `equity_change` share-capital changes · `bonus_info` dividends
-- **content**: `keyword_index` keyword traffic index · `suggest_list` autocomplete suggestions · `keyword_word` long-tail keywords · `bidword` a site's paid-search keywords · `wechat_index_v2` WeChat Index (7 days)
-- **research**: `paper_search` · `paper_detail` · `patent_search` · `patent_detail` · `journal_search` · `journal_detail` · `scholar_search` · `scholar_detail`
-- **trade**: `hs_code_search` HS code / tariff name lookup · `hs_code_detail` full tariff detail · `hs_classify` classify by product name · `hs_code_map` HS category tree · `hs_code_updates` code change log
-- **tender**: `search` tender and award search · `query_advanced` advanced query · `detail` notice detail · `timeline` project timeline
-- **education**: `school_query` · `school_search` · `school_list` · `school_detail` · `school_batch` universities · `score_query` · `score_list` cut-off scores · `admit_query` · `admit_list` admissions data · `segment_query` · `segment_list` score-to-rank tables · `rank_query` · `rank_list` rank-to-score lookups · `volunteer_list` reach/match/safety picks · `volunteer_query` Holland code to majors · `discipline_query` · `discipline_list` discipline evaluations · `career_list` careers · `city_list` city industries · `school_types` · `score_provinces` · `segment_provinces` reference lists
-- **cloud**: `express` parcel tracking · `express_com` courier codes · `web_search` web search · `text_vector` text embeddings · `invoice_ocr` VAT invoice OCR
-
-Each type's filters, required fields and response fields are listed in [capabilities.json](https://data.devnors.com/capabilities.json) and on each type's docs page, `https://data.devnors.com/docs/<domain>/<type>` (for example [legal/case](https://data.devnors.com/docs/legal/case)).
-</details>
-
-## How it works
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DevnorsAI/devnors-data-python/main/docs/assets/how-it-works-dark.svg">
-    <img alt="Your code or agent calls query(); the SDK sends POST /v1/data/query with your API key; Devnors Data routes by domain and type and returns structured hits, cost and request_id" src="https://raw.githubusercontent.com/DevnorsAI/devnors-data-python/main/docs/assets/how-it-works-light.svg" width="100%">
-  </picture>
-</p>
-
-The SDK is a thin client. Each `query()` sends one HTTPS request with your key as a Bearer token. The gateway routes the request by `domain` and `type`, bills the call, and returns `hits` together with the cost and a `request_id`. You can make the same request without the SDK:
+SDK 发出的就是下面这个请求，任何语言都可以照着调用：
 
 ```bash
 curl https://data.devnors.com/v1/data/query \
@@ -114,170 +87,170 @@ curl https://data.devnors.com/v1/data/query \
   -H "Content-Type: application/json" \
   -d '{"domain":"legal","type":"case","query":"借款合同纠纷","top_k":5}'
 ```
+</details>
 
-## Why Devnors Data
+## 能查什么
 
-- **One key, one method.** All 71 types across 8 domains go through `POST /v1/data/query`; in Python that is `client.query(domain, type, query, filters=..., top_k=...)`.
-- **Law articles link to the official text.** Statutes come from the National People's Congress law database, the State Council and the national database of departmental rules, and provincial people's congress websites; each law-article hit has a `source_url`.
-- **Built for agents.** Errors carry `code`, `retryable` and `next_action`, and the full spec is machine-readable: [capabilities.json](https://data.devnors.com/capabilities.json) and [llms.txt](https://data.devnors.com/llms.txt).
+<table align="center">
+  <tr>
+    <td align="center" width="25%"><img src="docs/assets/icons/legal.svg" width="40" height="40" alt=""><br><a href="https://data.devnors.com/docs/legal"><b>法律</b></a><br><sub>裁判文书<br>法律法规<br>等 <b>3</b> 项</sub></td>
+    <td align="center" width="25%"><img src="docs/assets/icons/enterprise.svg" width="40" height="40" alt=""><br><a href="https://data.devnors.com/docs/enterprise"><b>企业</b></a><br><sub>工商信息<br>企业风险<br>等 <b>19</b> 项</sub></td>
+    <td align="center" width="25%"><img src="docs/assets/icons/trade.svg" width="40" height="40" alt=""><br><a href="https://data.devnors.com/docs/trade"><b>海关</b></a><br><sub>HS 编码<br>商品归类<br>等 <b>5</b> 项</sub></td>
+    <td align="center" width="25%"><img src="docs/assets/icons/research.svg" width="40" height="40" alt=""><br><a href="https://data.devnors.com/docs/research"><b>学术</b></a><br><sub>论文检索<br>专利检索<br>等 <b>8</b> 项</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="docs/assets/icons/tender.svg" width="40" height="40" alt=""><br><a href="https://data.devnors.com/docs/tender"><b>招投标</b></a><br><sub>招中标公告<br>项目时间线<br>等 <b>4</b> 项</sub></td>
+    <td align="center" width="25%"><img src="docs/assets/icons/education.svg" width="40" height="40" alt=""><br><a href="https://data.devnors.com/docs/education"><b>教育</b></a><br><sub>高考志愿<br>分数与位次<br>等 <b>22</b> 项</sub></td>
+    <td align="center" width="25%"><img src="docs/assets/icons/content.svg" width="40" height="40" alt=""><br><a href="https://data.devnors.com/docs/content"><b>内容</b></a><br><sub>关键词指数<br>下拉联想词<br>等 <b>5</b> 项</sub></td>
+    <td align="center" width="25%"><img src="docs/assets/icons/cloud.svg" width="40" height="40" alt=""><br><a href="https://data.devnors.com/docs/cloud"><b>云服务</b></a><br><sub>快递物流<br>联网搜索<br>等 <b>5</b> 项</sub></td>
+  </tr>
+</table>
 
-## Recipes
+8 个数据域、71 项能力都用同一个方法调用：`client.query(domain, type, query, filters=..., top_k=...)`。法律和内容两个数据域另有便捷方法，例如 `legal_cases()`、`legal_laws()`、`content_keyword_index()`。
 
-These snippets assume `client = DevnorsData()` from the Quickstart. The filter names are copied from `capabilities.json`. For brevity they skip empty-result checks; the scripts in [`examples/`](https://github.com/DevnorsAI/devnors-data-python/tree/main/examples) handle them.
+<details>
+<summary><b>全部 71 项能力（<code>domain</code> / <code>type</code> 对照）</b></summary>
 
-**Legal research: judgments with structured filters, plus the governing articles**
+| `domain` | `type` | 说明 |
+|---|---|---|
+| `legal` | `case` | 裁判文书 |
+| | `law_article` | 法律法规条文 |
+| | `law_catalog` | 法律法规目录 |
+| `enterprise` | `search` | 企业搜索 |
+| | `baseinfo_normal` | 企业基本信息 |
+| | `contact` | 企业联系方式 |
+| | `staff` | 主要人员 |
+| | `holder` | 企业股东 |
+| | `invest` | 对外投资 |
+| | `changeinfo` | 变更记录 |
+| | `kt_announcement` | 开庭公告 |
+| | `court_announcement` | 法院公告 |
+| | `court_register` | 立案信息 |
+| | `punishment` | 行政处罚 |
+| | `illegal` | 严重违法 |
+| | `abnormalinfo` | 经营异常 |
+| | `copy_reg` | 软件著作权 |
+| | `copy_reg_works` | 作品著作权 |
+| | `company_info` | 上市公司企业简介 |
+| | `stock_announcement` | 上市公告 |
+| | `equity_change` | 股本变动 |
+| | `bonus_info` | 分红情况 |
+| `trade` | `hs_code_search` | 海关编码查询 |
+| | `hs_code_detail` | 海关编码详情 |
+| | `hs_classify` | 海关归类查询 |
+| | `hs_code_map` | 海关类目查询 |
+| | `hs_code_updates` | 海关编码更新记录 |
+| `research` | `paper_search` | 论文搜索 |
+| | `paper_detail` | 论文详情 |
+| | `patent_search` | 专利搜索 |
+| | `patent_detail` | 专利详情 |
+| | `journal_search` | 期刊搜索 |
+| | `journal_detail` | 期刊详情 |
+| | `scholar_search` | 学者搜索 |
+| | `scholar_detail` | 学者详情 |
+| `tender` | `search` | 招中标搜索 |
+| | `query_advanced` | 标讯高级查询 |
+| | `detail` | 标讯详情 |
+| | `timeline` | 项目时间线 |
+| `education` | `school_query` | 高校查询 |
+| | `school_search` | 高校搜索 |
+| | `school_list` | 高校列表 |
+| | `school_detail` | 高校详情 |
+| | `school_batch` | 高校批量查询 |
+| | `score_query` | 分数线查询 |
+| | `score_list` | 分数线列表 |
+| | `admit_query` | 录取数据查询 |
+| | `admit_list` | 录取数据列表 |
+| | `segment_query` | 批次线查询 |
+| | `segment_list` | 批次线列表 |
+| | `rank_query` | 位次查询 |
+| | `rank_list` | 位次列表 |
+| | `volunteer_list` | 志愿推荐列表（冲、稳、保） |
+| | `volunteer_query` | 志愿推荐（霍兰德代码） |
+| | `discipline_query` | 学科查询 |
+| | `discipline_list` | 学科列表 |
+| | `career_list` | 职业列表 |
+| | `city_list` | 城市列表 |
+| | `school_types` | 高校类型列表 |
+| | `score_provinces` | 分数省份列表 |
+| | `segment_provinces` | 批次省份列表 |
+| `content` | `keyword_index` | 关键词流量指数 |
+| | `suggest_list` | 下拉联想词（百度、抖音、小红书、淘宝等 16 个渠道） |
+| | `keyword_word` | 长尾词挖掘 |
+| | `bidword` | 网站竞价词 |
+| | `wechat_index_v2` | 微信指数（近 7 日） |
+| `cloud` | `express` | 快递查询 |
+| | `express_com` | 快递公司编号 |
+| | `web_search` | 联网搜索 |
+| | `text_vector` | 文本转向量 |
+| | `invoice_ocr` | 增值税发票 OCR 识别 |
+
+每项能力的 filters、必填项和返回字段见 [capabilities.json](https://data.devnors.com/capabilities.json)，以及文档页 `https://data.devnors.com/docs/<domain>/<type>`，例如[裁判文书 legal/case](https://data.devnors.com/docs/legal/case)。
+</details>
+
+## 常见用法
+
+示例沿用快速开始里的 `client`，省略了空结果检查；filters 字段名取自 capabilities.json。
+
+### 裁判文书与法律法规检索
 
 ```python
-cases = client.query(
-    "legal", "case", "房屋买卖 定金",  # "home sale, deposit"
-    filters={"case_type": "民事", "court_level": "中级", "trial_procedure": "二审",  # civil, intermediate court, appeal
-             "province": "北京市", "year_start": 2020, "year_end": 2024},
-    top_k=10,
-)
+cases = client.query("legal", "case", "房屋买卖 定金", top_k=10, filters={
+    "case_type": "民事", "court_level": "中级", "trial_procedure": "二审",
+    "province": "北京市", "year_start": 2020, "year_end": 2024,
+})
 for c in cases["hits"]:
     print(c.get("case_no"), c.get("cause_of_action"), c.get("judgment_result"))
 
-laws = client.legal_laws("定金 违约", filters={"law_name": "中华人民共和国民法典"})  # "deposit, breach", Civil Code
+laws = client.legal_laws("定金 违约",
+                         filters={"law_name": "中华人民共和国民法典"})
 for a in laws["hits"]:
-    print(a.get("law_name"), a.get("article_no"), a.get("source_url"))
+    print(a.get("article_no"), a.get("source_url"))
 ```
 
-**What a `legal.case` hit contains:** `case_no`, `court_name`, `cause_of_action`, `case_type`, `judgment_date`, `judgment_result`, `summary` and `applied_laws` (cited articles). `source_url` comes with law-article and law-catalog hits.
+裁判文书命中含案号、案由、裁判结果、引用法条 `applied_laws` 等字段，不带 `source_url`；法条和法规目录命中的 `source_url` 指向官方原文。法条还可按 `law_level`（效力位阶，如法律、行政法规、地方性法规、司法解释）和 `jurisdiction_scope` 筛选。
 
-**`legal.law_article` filters:** `law_name`, `law_level` (法律 / 行政法规 / 地方性法规 / 司法解释 and so on) and `jurisdiction_scope` (`national` or a province name).
-
-**Company due diligence: search, then registration details, then risk records**
+### 企业工商信息与风险排查
 
 ```python
-found = client.query("enterprise", "search", filters={"keyword": "北京百度网讯科技有限公司"}, top_k=1)
-credit_code = found["hits"][0]["creditCode"]
+name = "北京百度网讯科技有限公司"
+found = client.query("enterprise", "search", filters={"keyword": name}, top_k=1)
+code = found["hits"][0]["creditCode"]  # 统一社会信用代码
 
-base = client.query("enterprise", "baseinfo_normal", filters={"keyword": credit_code}, top_k=1)["hits"][0]
-print(base.get("name"), base.get("regStatus"), base.get("legalPersonName"), base.get("regCapital"))
+base = client.query("enterprise", "baseinfo_normal",
+                    filters={"keyword": code}, top_k=1)["hits"][0]
+print(base.get("name"), base.get("regStatus"), base.get("legalPersonName"))
 
-for risk in ("punishment", "abnormalinfo", "illegal"):  # penalties, business anomalies, serious violations
-    r = client.query("enterprise", risk, filters={"keyword": credit_code}, top_k=20)
-    print(risk, r.get("total_hits"), "records")
+# 行政处罚、经营异常、严重违法
+for risk in ("punishment", "abnormalinfo", "illegal"):
+    r = client.query("enterprise", risk, filters={"keyword": code}, top_k=20)
+    print(risk, r.get("total_hits"), "条")
 ```
+
+海关编码（HS 编码）查询与商品归类、论文与专利检索、招投标、高考志愿填报和关键词研究的示例，以及可直接运行的完整脚本，见 [examples](examples/README.md)。
+
+## 接入 AI Agent（MCP / 工具调用）
+
+两种方式，用同一个 Key、同一套计费：
+
+- **MCP Server，不写代码**：在 Cursor、VS Code、Claude Code、Codex 等 MCP 客户端里直接检索同一套数据。远程版免安装，也可以用 `uvx devnors-mcp` 在本地运行，详见 [devnors-data-mcp](https://github.com/DevnorsAI/devnors-data-mcp)。
+- **工具调用，接入自研 Agent**：把 `query()` 注册成通用工具 `devnors_query`，工具描述由 capabilities.json 生成，出错时把错误作为数据交还给模型。Anthropic 格式和 OpenAI 兼容格式（DeepSeek、通义千问、智谱 GLM 等）都适用，见[完整示例](examples/agent_tool_calling.py)。
+
+<p align="center">
+  <a href="https://cursor.com/install-mcp?name=devnors-data&config=eyJ1cmwiOiJodHRwczovL2RhdGEuZGV2bm9ycy5jb20vbWNwIiwiaGVhZGVycyI6eyJBdXRob3JpemF0aW9uIjoiQmVhcmVyIGRldm5vcnNfc2tfbGl2ZV94eHgifX0%3D"><img alt="在 Cursor 中安装" src="https://img.shields.io/badge/Cursor-一键安装-1F53FF?style=for-the-badge&logo=cursor&logoColor=white&labelColor=334155"></a>
+  <a href="https://vscode.dev/redirect/mcp/install?name=devnors-data&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22devnors_api_key%22%2C%22description%22%3A%22Devnors%20API%20Key%20%28devnors_sk_live_xxx%29%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fdata.devnors.com%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7Binput%3Adevnors_api_key%7D%22%7D%7D"><img alt="在 VS Code 中安装" src="https://img.shields.io/badge/VS_Code-一键安装-1F53FF?style=for-the-badge&labelColor=334155"></a><br>
+  <sub>Cursor 按钮写入占位符 <code>devnors_sk_live_xxx</code>，装好后换成你的 Key；VS Code 按钮会在首次启动时询问 Key。</sub>
+</p>
 
 <details>
-<summary><b>Keyword research</b>: traffic index, autocomplete and long-tail terms</summary>
+<summary><b>手动配置远程 MCP Server</b></summary>
 
-```python
-idx = client.content_keyword_index("劳动仲裁|劳动合同")  # "labor arbitration|labor contract"; billed per keyword
-for k in idx["hits"]:
-    print(k.get("keyword"), k.get("index"), k.get("mobile_index"), k.get("douyin_index"))
-
-sug = client.content_suggest_list("劳动仲裁", filters={"platform": "xiaohongshu"}, top_k=10)
-print([s.get("keyword") for s in sug["hits"]])
-
-tail = client.content_keyword_word("劳动仲裁", filters={"sort_fields": 4, "sort_type": "desc"}, top_k=50)
-print([t.get("keyword") for t in tail["hits"][:10]])
-```
-</details>
-
-<details>
-<summary><b>HS code classification</b>: from product name to full tariff line</summary>
-
-```python
-cls = client.query("trade", "hs_classify", filters={"keywords": "电动自行车"}, top_k=5)  # "e-bike"
-for h in cls["hits"]:
-    print(h.get("HSCode"), h.get("HSName"), h.get("ExportTaxRebateRate"))
-
-detail = client.query("trade", "hs_code_detail", filters={"code": cls["hits"][0]["HSCode"]}, top_k=1)
-d = detail["hits"][0]
-print(d.get("MFNTaxRate"), d.get("VAT"), d.get("Regulatory"), d.get("Reporting"))
-```
-</details>
-
-<details>
-<summary><b>Tender monitoring</b>: award notices in one province, then the whole project timeline</summary>
-
-```python
-bids = client.query(
-    "tender", "search", "智慧城市",  # "smart city"
-    filters={"bid_type": "中标", "provinces": "广东省", "begin_date": "2024-01-01",  # award notices, Guangdong
-             "end_date": "2024-12-31", "min_amount": 100},  # amounts in 万元 (10,000 CNY)
-    top_k=20,
-)
-for b in bids["hits"]:
-    print(b.get("pub_time"), b.get("title"), b.get("money_wan"), b.get("winner_names"))
-
-timeline = client.query("tender", "timeline", filters={"bid_url": bids["hits"][0]["url"]}, top_k=50)
-for t in timeline["hits"]:
-    print(t.get("pub_time"), t.get("bid_process"), t.get("title"))
-```
-</details>
-
-<details>
-<summary><b>Gaokao (college entrance exam) planning</b>: reach/match/safety picks and rank lookups</summary>
-
-```python
-recs = client.query("education", "volunteer_list",
-                    filters={"score": 600, "province": "河北", "subject": "物理"}, top_k=10)  # Hebei, physics track
-for r in recs["hits"]:
-    print(r.get("level"), r.get("school_name"), r.get("line"), r.get("diff"))  # level: rush / stable / safe
-
-rank = client.query("education", "rank_query", filters={"province": "云南", "rank": 57, "subject": "历史"})
-for x in rank["hits"]:
-    print(x.get("year"), x.get("score_range"), x.get("rank_range"))
-```
-</details>
-
-More complete scripts are in [`examples/`](https://github.com/DevnorsAI/devnors-data-python/tree/main/examples).
-
-## Use with AI agents
-
-**As a function-calling tool.** Any LLM that supports tool or function calling can use `query()` as a single generic tool. Build the tool description from the live spec, so the model sees every available `domain`/`type` pair and its filter names. The full capability descriptions add up to about 10,000 characters and would go out with every request, so this keeps only labels and filter names (under 5,000); filter on `c["domain"]` to send fewer.
-
-```python
-import httpx
-from devnors_data import DevnorsData, DevnorsDataError
-
-client = DevnorsData()
-spec = httpx.get("https://data.devnors.com/capabilities.json", timeout=20).json()
-
-def describe(c: dict) -> str:
-    names = [f["name"] for f in c.get("filters", []) if f["name"] != "offset"]
-    return f'- {c["domain"]}/{c["type"]}: {c["label"]}' + (f' (filters: {", ".join(names)})' if names else "")
-
-catalog = "\n".join(describe(c) for c in spec["capabilities"] if c["status"] == "live")
-
-devnors_tool = {
-    "name": "devnors_query",
-    "description": "Query Chinese legal, enterprise, content, research, customs, tender, "
-                   "education and cloud data. Available domain/type pairs:\n" + catalog,
-    "input_schema": {  # JSON Schema. OpenAI-style function calling names this field "parameters"
-        "type": "object",
-        "properties": {
-            "domain": {"type": "string"},
-            "type": {"type": "string"},
-            "query": {"type": "string", "description": "Search text, company name, HS code, etc."},
-            "filters": {"type": "object", "description": 'Per-type filters, e.g. {"keyword": "..."}'},
-            "top_k": {"type": "integer", "minimum": 1, "maximum": 100},
-        },
-        "required": ["domain", "type"],
-    },
-}
-
-def run_devnors_query(args: dict) -> dict:
-    """Run one tool call. Return errors to the model as data so it can fix the call or tell the user."""
-    try:
-        return client.query(args["domain"], args["type"], args.get("query", ""),
-                            filters=args.get("filters"), top_k=args.get("top_k", 5))
-    except DevnorsDataError as e:
-        return {"error": e.code, "retryable": e.retryable, "next_action": e.next_action, "message": str(e)}
-```
-
-For OpenAI-compatible chat APIs, which many Chinese model providers also offer (for example DeepSeek, Qwen and GLM), rename `input_schema` to `parameters` and wrap the tool as `{"type": "function", "function": {...}}`. For that conversion and a complete tool-calling loop, see `openai_style()` and `dispatch()` in [`examples/agent_tool_calling.py`](https://github.com/DevnorsAI/devnors-data-python/blob/main/examples/agent_tool_calling.py).
-
-**As an MCP server, with no code.** To use the data in Cursor, WorkBuddy, Claude Desktop, Codex or another MCP client, use [devnors-data-mcp](https://github.com/DevnorsAI/devnors-data-mcp). You can connect to the remote server at `https://data.devnors.com/mcp` with `Authorization: Bearer <your key>`, which needs no local Python, or run it locally with `pip install devnors-mcp` (stdio). Both use the same key and the same billing. For clients that accept `url` and `headers` in an `mcpServers` config, such as Cursor and WorkBuddy:
+远程 MCP Server 的通用配置，写进 Cursor 等客户端的 `mcp.json`（平台文档里 WorkBuddy 的写法另有一行 `"type": "http"`）：
 
 ```json
 {
   "mcpServers": {
     "devnors-data": {
-      "type": "http",
       "url": "https://data.devnors.com/mcp",
       "headers": { "Authorization": "Bearer devnors_sk_live_xxx" }
     }
@@ -285,124 +258,157 @@ For OpenAI-compatible chat APIs, which many Chinese model providers also offer (
 }
 ```
 
-For other clients, such as Claude Desktop, follow the setup in [devnors-data-mcp](https://github.com/DevnorsAI/devnors-data-mcp).
+Claude Code 用一条命令添加：
 
-## Async
+```bash
+claude mcp add --transport http devnors-data https://data.devnors.com/mcp \
+  --header "Authorization: Bearer devnors_sk_live_xxx"
+```
 
-`AsyncDevnorsData` has the same methods as `DevnorsData`. Await them, and use `async for` with `paginate()`.
+Codex、Claude Desktop 等其他客户端的配置见 [devnors-data-mcp](https://github.com/DevnorsAI/devnors-data-mcp)。
+</details>
+
+## 进阶用法
+
+<details>
+<summary><b>异步并发：<code>AsyncDevnorsData</code></b></summary>
+
+`AsyncDevnorsData` 的方法与 `DevnorsData` 完全一致，加上 `await` 即可；`paginate()` 配合 `async for` 使用。
 
 ```python
 import asyncio
 from devnors_data import AsyncDevnorsData
 
 async def main():
-    client = AsyncDevnorsData()
+    client = AsyncDevnorsData(timeout=120)
     cases, laws = await asyncio.gather(
-        client.legal_cases("交通事故 责任认定", top_k=5),  # "traffic accident, liability"
+        client.legal_cases("交通事故 责任认定", top_k=5),
         client.legal_laws("机动车 交通事故 责任"),
     )
     print(cases["total_hits"], len(laws["hits"]))
 
-    async for hit in client.paginate("legal", "case", "交通事故", page_size=20, max_items=60):
+    async for hit in client.paginate(
+        "legal", "case", "交通事故", page_size=20, max_items=60
+    ):
         print(hit.get("case_no"))
 
 asyncio.run(main())
 ```
 
-There is no fixed per-key rate limit at the moment. If you do get a `429`, the SDK backs off and retries; for batch jobs, cap concurrency with an `asyncio.Semaphore` anyway.
+批量调用时建议用 `asyncio.Semaphore` 控制并发，见 [examples/async_batch.py](examples/async_batch.py)。
+</details>
 
-## Pagination
+<details>
+<summary><b>自动翻页：<code>paginate()</code></b></summary>
 
-`paginate()` yields hits one at a time. It advances `filters.offset` by the page size and stops when it reaches `total_hits`, gets a short or empty page, or has yielded `max_items` hits:
+`paginate()` 逐条返回命中，每次把 `filters.offset` 增加一页的条数；取满 `total_hits`、遇到不满或为空的一页、或已返回 `max_items` 条时停止。
 
 ```python
-for hit in client.paginate("enterprise", "court_register", filters={"keyword": "北京百度网讯科技有限公司"},
-                           page_size=20, max_items=100):
-    print(hit.get("caseNo"), hit.get("caseReason"), hit.get("filingDate"))
+pages = client.paginate(
+    "enterprise", "court_register",
+    filters={"keyword": "北京百度网讯科技有限公司"},
+    page_size=20, max_items=100,
+)
+for hit in pages:
+    print(hit.get("caseNo"), hit.get("caseReason"))
 ```
 
-- **Each page is a billed call.** Use `max_items` to cap spend.
-- Use it only with types that support pagination (`supports_pagination: true` in capabilities.json), and keep `page_size` within each type's per-page limit.
-- To page by hand, pass `filters={"offset": 40}` together with `top_k=20`.
+- **每翻一页都是一次计费调用**，用 `max_items` 控制总花费。
+- 只适用于支持分页的能力（capabilities.json 中 `supports_pagination: true`），`page_size` 不要超过该能力的单页上限，例如 `enterprise` 和 `education` 的列表类能力每页最多 20 条。
+- 也可以手动翻页：传 `filters={"offset": 40}`，配合 `top_k=20`。
+</details>
 
-## Errors and retries
+<details>
+<summary><b>错误处理与自动重试</b></summary>
 
-Every failure raises `DevnorsDataError` with `.status`, `.code`, `.retryable`, `.next_action` and `.request_id`. When the server returns a `code`, the SDK uses it as is. The full list is on the [error codes page](https://data.devnors.com/docs/errors).
-
-| `code` | HTTP | Retryable | What to do |
-|---|:-:|:-:|---|
-| `unauthorized` | 401 | no | The key is missing or invalid. Create one in the [console](https://data.devnors.com/console). If no key is passed and `DEVNORS_API_KEY` is unset, the constructor raises this too |
-| `insufficient_balance` | 402 | no | Top up or buy a legal bundle at [console/recharge](https://data.devnors.com/console/recharge). Don't retry until you have done so |
-| `invalid_capability` | 400 | no | The `domain`/`type` pair is invalid. Check `capabilities.json` |
-| `rate_limited` | 429 | yes | The SDK waits for `Retry-After`, then retries |
-| `not_implemented` | 501 | no | The domain is planned but not live yet |
-| `upstream_error` | 502 | yes | The data fetch failed and the charge was refunded. The SDK retries |
-| `unavailable` | 503 | yes | A temporary outage. The SDK retries. Network errors also raise this code, after retries run out (`status == 0`) |
-
-**Timeouts.** The default timeout is 20 s. The platform recommends 120 s and no less than 60 s ([usage guide](https://data.devnors.com/docs/usage)). A call that times out on your side may already have been billed, and the SDK will send it again, so set a generous timeout.
+所有失败都会抛出 `DevnorsDataError`，带有 `.status`、`.code`、`.retryable`、`.next_action` 和 `.request_id`。
 
 ```python
 from devnors_data import DevnorsData, DevnorsDataError
 
-client = DevnorsData(timeout=120)  # platform guidance: 120 s, never below 60 s; max_retries=0 turns retries off
+client = DevnorsData(timeout=120)  # max_retries=0 关闭重试
 try:
-    res = client.legal_cases("劳动争议 加班费")  # "labor dispute, overtime pay"
+    res = client.legal_cases("劳动争议 加班费")
 except DevnorsDataError as e:
-    print(e.status, e.code, e.retryable, e.request_id)
-    print(e.next_action)  # a concrete next step, e.g. where to top up
+    print(e.code, e.retryable, e.request_id)
+    print(e.next_action)  # 下一步怎么做，例如去哪里充值
 ```
 
-<details>
-<summary><b>Retry policy details</b></summary>
+服务端返回了 `code` 时，SDK 直接使用服务端的值，完整列表见[错误码文档](https://data.devnors.com/docs/errors)。
 
-By default the SDK makes 2 retries, so 3 attempts in total. It retries HTTP 429/500/502/503/504 and any network error, including read timeouts. It waits 0.5 s, 1 s, 2 s and so on between attempts (capped at 8 s, ±20% jitter). When the response has a `Retry-After` header, it waits exactly that long, with no cap. If the server returns a `retryable` flag, the SDK follows the flag instead of the status code; without a flag, 400/401/402/501 are never retried.
+| `code`（HTTP） | 含义与处理 |
+|---|---|
+| `unauthorized`（401） | Key 缺失或无效，请到[控制台](https://data.devnors.com/console)创建。构造客户端时既没传 Key、也没设置 `DEVNORS_API_KEY`，同样会抛出。不重试 |
+| `insufficient_balance`（402） | 余额不足，请到[充值页](https://data.devnors.com/console/recharge)充值或购买法律套餐。充值前不要重试 |
+| `invalid_capability`（400） | `domain`/`type` 组合无效，可用组合见 capabilities.json。不重试 |
+| `rate_limited`（429） | 请求过快，SDK 按 `Retry-After` 等待后自动重试 |
+| `not_implemented`（501） | 该数据域还在规划中，尚未上线。不重试 |
+| `upstream_error`（502） | 数据检索失败，费用已退回。SDK 自动重试 |
+| `unavailable`（503） | 服务暂时不可用，SDK 自动重试。网络错误在重试用尽后也会抛出这个 code，此时 `status == 0` |
+
+**重试策略**：默认最多重试 2 次，加上首次请求共 3 次。HTTP 429/500/502/503/504 以及所有网络错误（包括读超时）都会重试，两次尝试之间依次等待 0.5 秒、1 秒、2 秒……（单次最长 8 秒，±20% 抖动）；响应带 `Retry-After` 时按该值等待，不设上限。服务端返回了 `retryable` 字段时以该字段为准；没有该字段时，400/401/402/501 一律不重试。
 </details>
 
-## Billing
+<details>
+<summary><b>超时与 API 地址</b></summary>
 
-- **Pay per call, priced in RMB.** New accounts get 1 元 of free credits when they sign up. Payment in the console is by Alipay or WeChat Pay.
-- Every successful response includes `units` (the cost in 分; 100 分 = 1 元) and `amount_cny` (the same cost in 元). Add up `units` to track spend in your own logs.
-- `content.keyword_index` and `content.wechat_index_v2` bill **per keyword**: a batch of N keywords costs N × the unit price.
-- Not billed: parameter errors (400), authentication failures (401) and domains that are not live yet (501). If the data fetch fails after the charge (`upstream_error`, 502), the charge is refunded automatically. Some types bill repeat queries at a lower cache price; see [pricing](https://data.devnors.com/pricing).
-- **Legal bundles** from 19.9 元 for 30 days. Each tier includes a fixed number of `legal.case`, `legal.law_article` and `legal.law_catalog` calls (the 19.9 元 tier has 300 of each). Buy them on [console/recharge](https://data.devnors.com/console/recharge). Calls beyond the bundle, and calls to all other types, are billed from your balance.
-- Current per-type prices are on the [pricing page](https://data.devnors.com/pricing) and in the [console](https://data.devnors.com/console/pricing).
+平台建议超时设为 120 秒、最低 60 秒，而 SDK 默认只有 20 秒；客户端超时的请求可能已经扣费，SDK 仍会重发，所以本页示例都显式传了 `timeout=120`。
 
-## FAQ
+需要走自己的网关时传 `base_url`。SDK 只从环境变量读取 API Key（`DEVNORS_API_KEY`），不读取地址，地址请显式传入：
 
-**Where does the data come from, and is it official?**
-Legal data comes from official public sources: the National People's Congress law database, the State Council and the national database of departmental rules, provincial people's congress websites and the judicial case database. Law-article and law-catalog hits carry `source_url`. Not every domain is official: keyword indexes, the WeChat Index and paid-search keywords are third-party data, as their capability descriptions state. Hits in the content, research, trade, tender and education domains carry `source` and `disclaimer` fields that name the source and describe the data's scope; each type's [docs page](https://data.devnors.com/docs/query) has the details. All results are for search and research. They are not legal advice.
+```python
+from devnors_data import DevnorsData
 
-**Do I need an invite code?**
-No. The invite code field on the sign-up form is optional. A phone number is enough, and new accounts get 1 元 of free credits as soon as they register.
-
-**Can I use it from outside mainland China?**
-The data, queries and results are in Chinese. Sign-up currently takes a mainland China (+86) mobile number, and payment is in RMB by Alipay or WeChat Pay.
-<!-- TODO(maintainers): Other payment methods? Is there an English console? -->
-
-**Can I set a custom API address (`base_url`)?**
-Yes. Pass `DevnorsData(base_url="https://your-gateway.example.com")`. The SDK reads only the API key from the environment (`DEVNORS_API_KEY`). To set the base URL from config, pass it explicitly, e.g. `base_url=os.environ["MY_DEVNORS_URL"]`.
-
-**Should I use the SDK or the MCP server?**
-Use the SDK when you write the code yourself: pipelines, backends, or your own agent loop. Use the [MCP server](https://github.com/DevnorsAI/devnors-data-mcp) when an existing MCP client should call the data without code. Both use the same key and the same billing, and the local MCP server is built on this SDK.
-
-## Related projects
-
-- [devnors-data-mcp](https://github.com/DevnorsAI/devnors-data-mcp): an MCP server for the same API (remote HTTP or local stdio).
-- [Devnors Data docs](https://data.devnors.com/docs/query): the unified query reference, with a page for each type at `/docs/<domain>/<type>` listing its filters and response fields.
-- [capabilities.json](https://data.devnors.com/capabilities.json) · [llms.txt](https://data.devnors.com/llms.txt): machine-readable specs.
-- [Devnors 得若](https://devnors.com): the general-purpose AI agent (writing, slides, contract review, legal Q&A) from the same team.
-
-## Contributing
-
-Issues and pull requests are welcome. If you report a data problem, include the `request_id`, the `domain`/`type` and your query, and never your API key. Report security issues privately, as described in [SECURITY.md](https://github.com/DevnorsAI/devnors-data-python/blob/main/.github/SECURITY.md). The test suite uses `httpx.MockTransport`, so it needs no network access and no API key:
-
-```bash
-git clone https://github.com/DevnorsAI/devnors-data-python.git
-cd devnors-data-python
-pip install -e . pytest
-pytest -q
+client = DevnorsData(timeout=120, base_url="https://your-gateway.example.com")
 ```
+</details>
 
-## License
+## 计费
 
-[MIT](https://github.com/DevnorsAI/devnors-data-python/blob/main/LICENSE)
+- **按次计费，人民币结算**，支持支付宝和微信支付，新用户注册即送 1 元调用额度。每次响应都返回本次扣费 `units`（分）和 `amount_cny`（元）；关键词指数和微信指数按词计费。
+- 参数错误（400）、鉴权失败（401）、未开放的数据域（501）不计费；取数失败（502）自动退款。
+- **法律套餐** 19.9 元起，有效期 30 天，含裁判文书、法律法规条文、法律法规目录各 300 次；单价见[定价页](https://data.devnors.com/pricing)。
+
+## 常见问题
+
+<details>
+<summary><b>注册需要邀请码吗？</b></summary>
+
+不需要。注册页的邀请码是选填项，用手机号就能注册，注册成功后即送 1 元调用额度。
+</details>
+
+<details>
+<summary><b>数据从哪来？是官方数据吗？</b></summary>
+
+法律数据取自全国人大法律法规数据库、国务院与国家规章库、各省级人大官网、司法案例库等官方公开渠道，法条和法规目录的命中带 `source_url`。其他数据域并非都来自官方：关键词指数、微信指数、网站竞价词是第三方数据，能力说明里已注明。内容流量、学术、海关、招投标、教育数据的多数命中带 `source`（来源标识）和 `disclaimer` 字段，标明来源和数据口径（`tender.detail` 的 `source` 是公告正文）。所有结果仅供检索和研究参考，不构成法律意见。
+</details>
+
+<details>
+<summary><b>有调用频率限制吗？</b></summary>
+
+目前没有固定的单 Key 上限。如果遇到 `429`，SDK 会按 `Retry-After` 自动退避重试；批量调用时建议用 `asyncio.Semaphore` 控制并发。
+</details>
+
+<details>
+<summary><b>在中国大陆以外可以用吗？</b></summary>
+
+数据、查询条件和返回结果都是中文。目前注册需要中国大陆（+86）手机号，以人民币结算，支持支付宝或微信支付。
+</details>
+
+## 相关项目
+
+- [devnors-data-mcp](https://github.com/DevnorsAI/devnors-data-mcp)：Devnors 数据 MCP Server，本地版基于这个 SDK 实现。
+- [统一查询接口文档](https://data.devnors.com/docs/query)：每项能力的 filters 和返回字段。
+- [capabilities.json](https://data.devnors.com/capabilities.json) · [llms.txt](https://data.devnors.com/llms.txt)：机器可读的能力清单。
+- [Devnors 得若](https://devnors.com)：同一团队的法律通用 AI Agent，能审合同、写文书、查法条，也能写作和做 PPT。
+
+## 参与贡献
+
+欢迎提 Issue 和 PR。反馈数据问题请附上 `request_id`、`domain`/`type` 和查询内容（不要附 API Key），安全问题请按 [SECURITY.md](.github/SECURITY.md) 私下报告。测试不联网、不需要 Key：`pip install -e . pytest && pytest -q`。
+
+---
+
+<p align="center">
+  <a href="https://data.devnors.com"><img src="docs/assets/mark.svg" width="32" height="32" alt="Devnors 数据"></a><br>
+  <sub><a href="https://data.devnors.com">Devnors 数据</a> · 基于 <a href="LICENSE">MIT 许可证</a>开源</sub>
+</p>

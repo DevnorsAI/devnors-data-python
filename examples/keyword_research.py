@@ -1,6 +1,6 @@
 """Keyword research: traffic index, search suggestions, long-tail words, WeChat Index.
 
-    export DEVNORS_API_KEY=devnors_sk_...
+    export DEVNORS_API_KEY=devnors_sk_live_xxx
     python examples/keyword_research.py 劳动合同 竞业限制
 
 Capabilities: content/keyword_index, content/suggest_list, content/keyword_word,

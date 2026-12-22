@@ -1,6 +1,6 @@
 """Company due diligence: find a company, read its registry record, check risk lists.
 
-    export DEVNORS_API_KEY=devnors_sk_...
+    export DEVNORS_API_KEY=devnors_sk_live_xxx
     python examples/company_due_diligence.py 北京百度网讯科技有限公司
 
 Capabilities: enterprise/search, enterprise/baseinfo_normal, enterprise/punishment,

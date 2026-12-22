@@ -1,6 +1,6 @@
 """Customs HS code lookup: classify a product, then read the full tariff line.
 
-    export DEVNORS_API_KEY=devnors_sk_...
+    export DEVNORS_API_KEY=devnors_sk_live_xxx
     python examples/hs_code_lookup.py 自行车        # classify by product name
     python examples/hs_code_lookup.py 0101290090    # or pass a 10-digit code directly
 
