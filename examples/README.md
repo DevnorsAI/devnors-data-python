@@ -34,7 +34,7 @@ python examples/agent_tool_calling.py
 
 ## Good to know
 
-- **These calls are real and billed.** "Calls per run" in the table above is the number of API requests a script makes with its default arguments. Each response reports its cost in `units`, measured in 分 (CNY cents, 100 分 = 1 元). New accounts get free credits, and sign-up needs only a phone number (no invite code). Live prices are at [data.devnors.com/pricing](https://data.devnors.com/pricing).
+- **These calls are real and billed.** "Calls per run" in the table above is the number of API requests a script makes with its default arguments. Each response reports its cost in `units`, measured in 分 (CNY cents, 100 分 = 1 元). New accounts get 1 元 of free credits, and sign-up needs only a phone number (no invite code). Live prices are at [data.devnors.com/pricing](https://data.devnors.com/pricing).
 - **Timeouts.** The scripts set `timeout=120`, as the platform's [usage guide](https://data.devnors.com/docs/usage) recommends (never below 60 s). The SDK default is 20 s. A call that times out on your side may already have been billed, and the SDK will send it again.
 - **Errors are structured.** Every script catches `DevnorsDataError` and prints its `code`, for example `insufficient_balance` or `invalid_capability`, together with the server's `next_action`. The SDK already retries `429` and transient `5xx` responses with backoff, so the scripts do not add their own retries.
 - **Exact names matter.** Domain, type and filter names come from [`capabilities.json`](https://data.devnors.com/capabilities.json), which also lists each type's response fields. Per-page limits are stated in each type's `description` (for example, enterprise list types return at most 20 hits per page).

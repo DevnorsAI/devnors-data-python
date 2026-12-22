@@ -27,7 +27,7 @@
 
 > **上手须知**
 >
-> - **手机号即可注册，不需要邀请码。** 在[控制台](https://data.devnors.com/console)注册，注册页的邀请码是选填项，注册即送免费调用额度。<!-- TODO(maintainers): 写明免费额度是多少 -->
+> - **手机号即可注册，不需要邀请码。** 在[控制台](https://data.devnors.com/console)注册，注册页的邀请码是选填项，注册即送 1 元免费调用额度。
 > - **按次计费，人民币结算。** 每次响应都返回本次扣费 `units`（单位：分）。法律套餐 19.9 元起，有效期 30 天，含裁判文书、法律法规条文、法律法规目录各 300 次（折合约 2.2 分/次）；各能力单价见[定价页](https://data.devnors.com/pricing)。
 
 ## 安装
@@ -141,7 +141,7 @@ for a in laws["hits"]:
     print(a.get("law_name"), a.get("article_no"), a.get("source_url"))
 ```
 
-**`legal.case` 返回什么：** 案号 `case_no`、法院 `court_name`、案由 `cause_of_action`、案件类型 `case_type`、裁判日期 `judgment_date`、裁判结果 `judgment_result`、摘要 `summary`、引用法条 `applied_laws`。官方原文链接 `source_url` 在法条和法规目录的命中里提供。<!-- TODO(maintainers): 文书来源库的准确名称、收录量与时间范围、更新频率、是否提供全文或原文链接 -->
+**`legal.case` 返回什么：** 案号 `case_no`、法院 `court_name`、案由 `cause_of_action`、案件类型 `case_type`、裁判日期 `judgment_date`、裁判结果 `judgment_result`、摘要 `summary`、引用法条 `applied_laws`。官方原文链接 `source_url` 在法条和法规目录的命中里提供。
 
 **`legal.law_article` 可按** `law_name`（法律名称）、`law_level`（效力位阶：法律、行政法规、地方性法规、司法解释等）、`jurisdiction_scope`（`national` 或省名）筛选。
 
@@ -308,7 +308,7 @@ async def main():
 asyncio.run(main())
 ```
 
-限流按 Key 计算。<!-- TODO(maintainers): 写明每个 Key 的 QPS 上限 -->遇到 `429` 时 SDK 会自动退避；批量调用时建议用 `asyncio.Semaphore` 控制并发数。
+目前没有固定的单 Key 限流上限。如果遇到 `429`，SDK 会自动退避重试；批量调用时仍建议用 `asyncio.Semaphore` 控制并发数。
 
 ## 分页
 
@@ -359,7 +359,7 @@ except DevnorsDataError as e:
 
 ## 计费
 
-- **按次计费，人民币结算。** 新用户注册即送免费调用额度。控制台支持支付宝或微信支付。
+- **按次计费，人民币结算。** 新用户注册即送 1 元免费调用额度。控制台支持支付宝或微信支付。
 - 每次成功响应都会返回 `units`（扣费金额，单位分，1 元 = 100 分）和 `amount_cny`（同一笔扣费，单位元）。把 `units` 记到日志里累加，就能统计花费。
 - `content.keyword_index` 和 `content.wechat_index_v2` **按词计费**：一次查 N 个词，费用是单价 × N。
 - 以下情况不计费：参数错误（400）、鉴权失败（401）、数据域尚未开放（501）；取数失败（`upstream_error`，502）会自动退款。部分能力对缓存命中按更低的缓存价计费，见[定价页](https://data.devnors.com/pricing)。
@@ -370,10 +370,9 @@ except DevnorsDataError as e:
 
 **数据从哪来？是官方数据吗？**
 法律数据取自全国人大法律法规数据库、国务院与国家规章库、各省级人大官网、司法案例库等官方公开渠道，法条和法规目录的命中带 `source_url`。其他数据域并非都来自官方：关键词指数、微信指数、网站竞价词是第三方数据，能力说明里已注明。内容流量、学术、海关、招投标、教育数据的命中带 `source` 和 `disclaimer` 字段，标明来源和数据口径；详情见各能力的[接口文档](https://data.devnors.com/docs/query)。所有结果仅供检索和研究参考，不构成法律意见。
-<!-- TODO(maintainers): 说明企业数据的来源（企业类命中没有 source 和 disclaimer 字段） -->
 
 **注册需要邀请码吗？**
-不需要。注册页的邀请码是选填项，只用手机号就能注册，注册成功后即送免费调用额度。
+不需要。注册页的邀请码是选填项，只用手机号就能注册，注册成功后即送 1 元免费调用额度。
 
 **在中国大陆以外可以用吗？**
 数据、查询条件和返回结果都是中文。目前注册需要中国大陆（+86）手机号，以人民币结算，支持支付宝或微信支付。

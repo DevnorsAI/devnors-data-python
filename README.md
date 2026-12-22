@@ -27,7 +27,7 @@
 
 > **Before you start**
 >
-> - **Sign up with a phone number. No invite code needed.** Create an account in the [console](https://data.devnors.com/console). The invite code field on the sign-up form is optional, and new accounts get free call credits.<!-- TODO(maintainers): state the free credit amount -->
+> - **Sign up with a phone number. No invite code needed.** Create an account in the [console](https://data.devnors.com/console). The invite code field on the sign-up form is optional, and new accounts get 1 元 (100 分) of free credits.
 > - **Pay per call, in RMB.** Each response reports its cost in `units` (fen/分, 1/100 CNY). Legal bundles start at 19.9 元 for 30 days, with 300 calls each of the three legal types (about 2.2 分 per call). Prices for every type are on the [pricing page](https://data.devnors.com/pricing).
 > - **The data is in Chinese.** Queries, filter values and results are Chinese text.
 
@@ -142,7 +142,7 @@ for a in laws["hits"]:
     print(a.get("law_name"), a.get("article_no"), a.get("source_url"))
 ```
 
-**What a `legal.case` hit contains:** `case_no`, `court_name`, `cause_of_action`, `case_type`, `judgment_date`, `judgment_result`, `summary` and `applied_laws` (cited articles). `source_url` comes with law-article and law-catalog hits.<!-- TODO(maintainers): name the judgment source database, its volume and date range, how often it updates, and whether full text or a link to the original is available -->
+**What a `legal.case` hit contains:** `case_no`, `court_name`, `cause_of_action`, `case_type`, `judgment_date`, `judgment_result`, `summary` and `applied_laws` (cited articles). `source_url` comes with law-article and law-catalog hits.
 
 **`legal.law_article` filters:** `law_name`, `law_level` (法律 / 行政法规 / 地方性法规 / 司法解释 and so on) and `jurisdiction_scope` (`national` or a province name).
 
@@ -309,7 +309,7 @@ async def main():
 asyncio.run(main())
 ```
 
-Rate limits apply per key.<!-- TODO(maintainers): state the per-key rate limit --> The SDK backs off on `429`; for batch jobs, cap concurrency with an `asyncio.Semaphore`.
+There is no fixed per-key rate limit at the moment. If you do get a `429`, the SDK backs off and retries; for batch jobs, cap concurrency with an `asyncio.Semaphore` anyway.
 
 ## Pagination
 
@@ -360,7 +360,7 @@ By default the SDK makes 2 retries, so 3 attempts in total. It retries HTTP 429/
 
 ## Billing
 
-- **Pay per call, priced in RMB.** New accounts get free call credits when they sign up. Payment in the console is by Alipay or WeChat Pay.
+- **Pay per call, priced in RMB.** New accounts get 1 元 of free credits when they sign up. Payment in the console is by Alipay or WeChat Pay.
 - Every successful response includes `units` (the cost in 分; 100 分 = 1 元) and `amount_cny` (the same cost in 元). Add up `units` to track spend in your own logs.
 - `content.keyword_index` and `content.wechat_index_v2` bill **per keyword**: a batch of N keywords costs N × the unit price.
 - Not billed: parameter errors (400), authentication failures (401) and domains that are not live yet (501). If the data fetch fails after the charge (`upstream_error`, 502), the charge is refunded automatically. Some types bill repeat queries at a lower cache price; see [pricing](https://data.devnors.com/pricing).
@@ -371,10 +371,9 @@ By default the SDK makes 2 retries, so 3 attempts in total. It retries HTTP 429/
 
 **Where does the data come from, and is it official?**
 Legal data comes from official public sources: the National People's Congress law database, the State Council and the national database of departmental rules, provincial people's congress websites and the judicial case database. Law-article and law-catalog hits carry `source_url`. Not every domain is official: keyword indexes, the WeChat Index and paid-search keywords are third-party data, as their capability descriptions state. Hits in the content, research, trade, tender and education domains carry `source` and `disclaimer` fields that name the source and describe the data's scope; each type's [docs page](https://data.devnors.com/docs/query) has the details. All results are for search and research. They are not legal advice.
-<!-- TODO(maintainers): state the sources of the enterprise data, whose hits carry no source or disclaimer field -->
 
 **Do I need an invite code?**
-No. The invite code field on the sign-up form is optional. A phone number is enough, and new accounts get free credits as soon as they register.
+No. The invite code field on the sign-up form is optional. A phone number is enough, and new accounts get 1 元 of free credits as soon as they register.
 
 **Can I use it from outside mainland China?**
 The data, queries and results are in Chinese. Sign-up currently takes a mainland China (+86) mobile number, and payment is in RMB by Alipay or WeChat Pay.

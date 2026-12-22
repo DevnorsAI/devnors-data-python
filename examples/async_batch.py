@@ -20,7 +20,7 @@ DEFAULT_COMPANIES = [
     "中航重机股份有限公司",
     "深圳市振业（集团）股份有限公司",
 ]
-MAX_CONCURRENCY = 4  # rate limits are per key; the SDK backs off on 429, but keep this modest
+MAX_CONCURRENCY = 4  # the SDK backs off on 429; keep concurrency modest anyway
 
 Result = Union[dict[str, Any], DevnorsDataError, None]  # record, error, or not found
 
