@@ -4,7 +4,7 @@ No LLM SDK is imported. The tool definition is plain JSON Schema, and `dispatch(
 tool call as a dict and returns compact JSON text, so you can plug it into whichever model
 client you use.
 
-    export DEVNORS_API_KEY=devnors_sk_...
+    export DEVNORS_API_KEY=devnors_sk_live_xxx
     python examples/agent_tool_calling.py      # builds the tool and simulates one call
 
 How to wire it into a tool-calling loop:
@@ -42,7 +42,12 @@ MAX_FIELD_CHARS = 500  # trim long text fields to save context tokens
 
 
 def load_catalog() -> str:
-    """One line per live domain/type, with its filter names, from the machine-readable spec."""
+    """One line per live domain/type, with its filter names, from the machine-readable spec.
+
+    Only labels and filter names go in (under 5,000 characters): the full capability
+    descriptions add up to about 10,000 and would be sent with every model request.
+    To send fewer, keep only the domains you need (filter on cap["domain"]).
+    """
     with httpx.Client(timeout=20.0) as http:
         resp = http.get(SPEC_URL)
         resp.raise_for_status()

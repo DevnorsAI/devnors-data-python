@@ -1,6 +1,6 @@
 """Legal research: statute articles first, then court judgments on the same topic.
 
-    export DEVNORS_API_KEY=devnors_sk_...
+    export DEVNORS_API_KEY=devnors_sk_live_xxx
     python examples/legal_research.py "民间借贷 利息"
 
 Capabilities: legal/law_article, legal/case. Up to 4 billed calls per run.
